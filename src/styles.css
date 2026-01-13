@@ -1,0 +1,17 @@
+/* Global Styles */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "DM Sans", sans-serif;
+  background: linear-gradient(135deg, #8f6c4e 0%, #b59a7f 100%);
+  min-height: 100vh;
+  padding: 20px;
+}
+

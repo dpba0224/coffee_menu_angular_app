@@ -1,0 +1,42 @@
+<div class="coffee-menu-container">
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-container">
+    <div class="spinner"></div>
+    <p>Loading coffee menu...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error && !isLoading" class="error-container">
+    <div class="error-icon">⚠️</div>
+    <h2>Oops! Something went wrong</h2>
+    <p>{{ error }}</p>
+    <button class="retry-button" (click)="loadCoffees()">Try Again</button>
+  </div>
+
+  <!-- Coffee List -->
+  <div *ngIf="!isLoading && !error" class="coffee-grid">
+    <div *ngFor="let coffee of coffees" class="coffee-card">
+      <div class="coffee-image-container">
+        <img 
+          [src]="coffee.image" 
+          [alt]="coffee.title" 
+          class="coffee-image"
+          (error)="onImageError($event)"
+        >
+      </div>
+      <div class="coffee-content">
+        <h2 class="coffee-title">{{ coffee.title }}</h2>
+        <p class="coffee-description">{{ coffee.description }}</p>
+        <div class="ingredients-section" *ngIf="coffee.ingredients && coffee.ingredients.length > 0">
+          <h3 class="ingredients-title">Ingredients:</h3>
+          <ul class="ingredients-list">
+            <li *ngFor="let ingredient of coffee.ingredients" class="ingredient-item">
+              {{ ingredient }}
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
